@@ -1,0 +1,37 @@
+<!-- src/app/components/consulta-proyectos/consulta-proyectos.html -->
+<section>
+  <h2>Proyectos y empleados (INNER JOIN)</h2>
+
+  @if (errorMsg) {
+    <p role="alert">{{ errorMsg }}</p>
+  }
+
+  @if (filas.length > 0) {
+    <table>
+      <thead>
+        <tr>
+          <th>Proyecto</th>
+          <th>Estado</th>
+          <th>Empleado</th>
+          <th>Departamento</th>
+          <th>Rol</th>
+          <th>Horas asignadas</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of filas; track $index) {
+          <tr>
+            <td>{{ item.proyecto_nombre }}</td>
+            <td>{{ item.proyecto_estado }}</td>
+            <td>{{ item.empleado_nombre_completo }}</td>
+            <td>{{ item.departamento }}</td>
+            <td>{{ item.rol }}</td>
+            <td>{{ item.horas_asignadas }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  } @else {
+    <p>No hay registros de proyectos con empleados asignados.</p>
+  }
+</section>

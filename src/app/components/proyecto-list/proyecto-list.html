@@ -1,0 +1,71 @@
+<section>
+  <h2>Listado de proyectos</h2>
+
+  <div>
+    <label for="buscarProyecto">Buscar por nombre:</label>
+    <input
+      id="buscarProyecto"
+      type="text"
+      [(ngModel)]="nombreFiltro"
+      placeholder="Nombre del proyecto"
+    >
+
+    <label for="filtroEstado">Estado:</label>
+    <select id="filtroEstado" [(ngModel)]="estadoFiltro">
+      <option value="">Todos</option>
+      <option value="Activo">Activo</option>
+      <option value="Pendiente">Pendiente</option>
+      <option value="Finalizado">Finalizado</option>
+    </select>
+
+    <button type="button" (click)="filtrar()">Filtrar</button>
+    <button type="button" (click)="limpiarFiltros()">Limpiar</button>
+    <a routerLink="/proyectos/create">Nuevo proyecto</a>
+  </div>
+
+  @if (errorMsg) {
+    <p role="alert">{{ errorMsg }}</p>
+  }
+
+  @if (proyectos.length > 0) {
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>Descripción</th>
+          <th>Fecha inicio</th>
+          <th>Fecha fin</th>
+          <th>Presupuesto</th>
+          <th>Estado</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (proy of proyectos; track proy.id) {
+          <tr>
+            <td>{{ proy.id }}</td>
+            <td>{{ proy.nombre }}</td>
+            <td>{{ proy.descripcion }}</td>
+            <td>{{ proy.fecha_inicio }}</td>
+            <td>{{ proy.fecha_fin }}</td>
+            <td>{{ proy.presupuesto }}</td>
+            <td>
+              @switch (proy.estado) {
+                @case ('Activo') { <span>Activo</span> }
+                @case ('Finalizado') { <span>Finalizado</span> }
+                @default { <span>{{ proy.estado }}</span> }
+              }
+            </td>
+            <td>
+              <a [routerLink]="['/proyectos/edit', proy.id]">Editar</a>
+              <button type="button" (click)="eliminar(proy.id)">Eliminar</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  } @else {
+    <p>No hay proyectos disponibles.</p>
+  }
+</section>

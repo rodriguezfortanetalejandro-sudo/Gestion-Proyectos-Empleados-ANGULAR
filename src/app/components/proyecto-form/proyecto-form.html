@@ -1,0 +1,63 @@
+<section>
+  <h2>{{ esEdicion ? 'Editar proyecto' : 'Crear proyecto' }}</h2>
+
+  @if (errorMsg) {
+    <p role="alert">{{ errorMsg }}</p>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="guardar()">
+    <div>
+      <label for="nombre">Nombre:</label>
+      <input id="nombre" type="text" formControlName="nombre">
+      @if (form.controls.nombre.touched && form.controls.nombre.invalid) {
+        <p>El nombre es obligatorio.</p>
+      }
+    </div>
+
+    <div>
+      <label for="descripcion">Descripción:</label>
+      <textarea id="descripcion" formControlName="descripcion"></textarea>
+      @if (form.controls.descripcion.touched && form.controls.descripcion.invalid) {
+        <p>La descripción es obligatoria.</p>
+      }
+    </div>
+
+    <div>
+      <label for="fecha_inicio">Fecha de inicio:</label>
+      <input id="fecha_inicio" type="date" formControlName="fecha_inicio">
+      @if (form.controls.fecha_inicio.touched && form.controls.fecha_inicio.invalid) {
+        <p>La fecha de inicio es obligatoria.</p>
+      }
+    </div>
+
+    <div>
+      <label for="fecha_fin">Fecha de fin:</label>
+      <input id="fecha_fin" type="date" formControlName="fecha_fin">
+      @if (form.controls.fecha_fin.touched && form.controls.fecha_fin.invalid) {
+        <p>La fecha de fin es obligatoria.</p>
+      }
+    </div>
+
+    <div>
+      <label for="presupuesto">Presupuesto:</label>
+      <input id="presupuesto" type="number" formControlName="presupuesto">
+      @if (form.controls.presupuesto.touched && form.controls.presupuesto.invalid) {
+        <p>El presupuesto debe ser mayor o igual que 0.</p>
+      }
+    </div>
+
+    <div>
+      <label for="estado">Estado:</label>
+      <select id="estado" formControlName="estado">
+        <option value="Activo">Activo</option>
+        <option value="Pendiente">Pendiente</option>
+        <option value="Finalizado">Finalizado</option>
+      </select>
+    </div>
+
+    <div>
+      <button type="submit">{{ esEdicion ? 'Actualizar' : 'Guardar' }}</button>
+      <a routerLink="/proyectos">Cancelar</a>
+    </div>
+  </form>
+</section>

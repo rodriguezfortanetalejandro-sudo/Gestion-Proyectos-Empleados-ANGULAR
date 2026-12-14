@@ -1,0 +1,21 @@
+<!-- src/app/components/dashboard/dashboard.html -->
+<section>
+  <h2>Panel de estadísticas</h2>
+
+  @if (errorMsg) {
+    <p role="alert">{{ errorMsg }}</p>
+  }
+
+  @if (estadisticas) {
+    <ul>
+      <li>Número total de empleados: <strong>{{ estadisticas.total_empleados }}</strong></li>
+      <li>Número total de proyectos: <strong>{{ estadisticas.total_proyectos }}</strong></li>
+      <li>Número de proyectos activos: <strong>{{ estadisticas.proyectos_activos }}</strong></li>
+      <li>Número de proyectos finalizados: <strong>{{ estadisticas.proyectos_finalizados }}</strong></li>
+      <li>Número de empleados sin proyectos: <strong>{{ estadisticas.empleados_sin_proyectos }}</strong></li>
+      <li>Total de horas asignadas a proyectos: <strong>{{ estadisticas.total_horas_asignadas }}</strong></li>
+    </ul>
+  } @else if (!errorMsg) {
+    <p>Cargando estadísticas...</p>
+  }
+</section>

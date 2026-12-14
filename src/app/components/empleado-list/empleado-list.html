@@ -1,0 +1,54 @@
+<section>
+  <h2>Listado de empleados</h2>
+
+  <div>
+    <label for="buscarEmpleado">Buscar por nombre o departamento:</label>
+    <input
+      id="buscarEmpleado"
+      type="text"
+      [(ngModel)]="terminoBusqueda"
+      placeholder="Ej. Ana o Desarrollo"
+    >
+    <button type="button" (click)="buscar()">Buscar</button>
+    <button type="button" (click)="limpiarBusqueda()">Limpiar</button>
+    <a routerLink="/empleados/create">Nuevo empleado</a>
+  </div>
+
+  @if (errorMsg) {
+    <p role="alert">{{ errorMsg }}</p>
+  }
+
+  @if (empleados.length > 0) {
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>Apellidos</th>
+          <th>Email</th>
+          <th>Departamento</th>
+          <th>Salario</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (emp of empleados; track emp.id) {
+          <tr>
+            <td>{{ emp.id }}</td>
+            <td>{{ emp.nombre }}</td>
+            <td>{{ emp.apellidos }}</td>
+            <td>{{ emp.email }}</td>
+            <td>{{ emp.departamento }}</td>
+            <td>{{ emp.salario }}</td>
+            <td>
+              <a [routerLink]="['/empleados/edit', emp.id]">Editar</a>
+              <button type="button" (click)="eliminar(emp.id)">Eliminar</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  } @else {
+    <p>No hay empleados registrados.</p>
+  }
+</section>

@@ -1,0 +1,101 @@
+<section>
+  <h2>Gestión de asignaciones</h2>
+
+  @if (errorMsg) {
+    <p role="alert">{{ errorMsg }}</p>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="guardar()">
+    <div>
+      <label for="empleado_id">Empleado:</label>
+      <select id="empleado_id" formControlName="empleado_id">
+        <option [value]="0">Selecciona un empleado</option>
+        @for (emp of empleados; track emp.id) {
+          <option [value]="emp.id">{{ emp.nombre }} {{ emp.apellidos }} ({{ emp.departamento }})</option>
+        }
+      </select>
+      @if (form.controls.empleado_id.touched && form.controls.empleado_id.invalid) {
+        <p>Debes seleccionar un empleado.</p>
+      }
+    </div>
+
+    <div>
+      <label for="proyecto_id">Proyecto:</label>
+      <select id="proyecto_id" formControlName="proyecto_id">
+        <option [value]="0">Selecciona un proyecto</option>
+        @for (proy of proyectos; track proy.id) {
+          <option [value]="proy.id">{{ proy.nombre }} ({{ proy.estado }})</option>
+        }
+      </select>
+      @if (form.controls.proyecto_id.touched && form.controls.proyecto_id.invalid) {
+        <p>Debes seleccionar un proyecto.</p>
+      }
+    </div>
+
+    <div>
+      <label for="horas_asignadas">Horas asignadas:</label>
+      <input id="horas_asignadas" type="number" formControlName="horas_asignadas">
+      @if (form.controls.horas_asignadas.touched && form.controls.horas_asignadas.invalid) {
+        <p>Introduce al menos 1 hora.</p>
+      }
+    </div>
+
+    <div>
+      <label for="rol">Rol en el proyecto:</label>
+      <input id="rol" type="text" formControlName="rol" placeholder="Ej. Desarrollador, QA">
+      @if (form.controls.rol.touched && form.controls.rol.invalid) {
+        <p>El rol es obligatorio.</p>
+      }
+    </div>
+
+    <div>
+      <label for="fecha_asignacion">Fecha de asignación:</label>
+      <input id="fecha_asignacion" type="date" formControlName="fecha_asignacion">
+      @if (form.controls.fecha_asignacion.touched && form.controls.fecha_asignacion.invalid) {
+        <p>La fecha de asignación es obligatoria.</p>
+      }
+    </div>
+
+    <div>
+      <button type="submit">{{ editandoId ? 'Actualizar asignación' : 'Asignar' }}</button>
+      @if (editandoId) {
+        <button type="button" (click)="cancelarEdicion()">Cancelar edición</button>
+      }
+    </div>
+  </form>
+
+  <hr>
+
+  <h3>Asignaciones actuales</h3>
+  @if (asignaciones.length > 0) {
+    <table>
+      <thead>
+        <tr>
+          <th>Empleado</th>
+          <th>Proyecto</th>
+          <th>Rol</th>
+          <th>Horas</th>
+          <th>Fecha asignación</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (asig of asignaciones; track asig.id) {
+          <tr>
+            <td>{{ nombreEmpleado(asig.empleado_id) }}</td>
+            <td>{{ nombreProyecto(asig.proyecto_id) }}</td>
+            <td>{{ asig.rol }}</td>
+            <td>{{ asig.horas_asignadas }}</td>
+            <td>{{ asig.fecha_asignacion }}</td>
+            <td>
+              <button type="button" (click)="editar(asig)">Editar</button>
+              <button type="button" (click)="eliminar(asig.id)">Eliminar</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  } @else {
+    <p>No hay asignaciones registradas.</p>
+  }
+</section>

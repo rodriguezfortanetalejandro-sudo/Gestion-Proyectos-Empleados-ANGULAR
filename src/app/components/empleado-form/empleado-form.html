@@ -1,0 +1,54 @@
+<section>
+  <h2>{{ esEdicion ? 'Editar empleado' : 'Registrar empleado' }}</h2>
+
+  @if (errorMsg) {
+    <p role="alert">{{ errorMsg }}</p>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="guardar()">
+    <div>
+      <label for="nombre">Nombre:</label>
+      <input id="nombre" type="text" formControlName="nombre">
+      @if (form.controls.nombre.touched && form.controls.nombre.invalid) {
+        <p>El nombre es obligatorio (mínimo 2 caracteres).</p>
+      }
+    </div>
+
+    <div>
+      <label for="apellidos">Apellidos:</label>
+      <input id="apellidos" type="text" formControlName="apellidos">
+      @if (form.controls.apellidos.touched && form.controls.apellidos.invalid) {
+        <p>Los apellidos son obligatorios (mínimo 2 caracteres).</p>
+      }
+    </div>
+
+    <div>
+      <label for="email">Email:</label>
+      <input id="email" type="email" formControlName="email">
+      @if (form.controls.email.touched && form.controls.email.invalid) {
+        <p>Introduce un email válido.</p>
+      }
+    </div>
+
+    <div>
+      <label for="departamento">Departamento:</label>
+      <input id="departamento" type="text" formControlName="departamento">
+      @if (form.controls.departamento.touched && form.controls.departamento.invalid) {
+        <p>El departamento es obligatorio.</p>
+      }
+    </div>
+
+    <div>
+      <label for="salario">Salario:</label>
+      <input id="salario" type="number" formControlName="salario">
+      @if (form.controls.salario.touched && form.controls.salario.invalid) {
+        <p>El salario debe ser mayor o igual que 0.</p>
+      }
+    </div>
+
+    <div>
+      <button type="submit">{{ esEdicion ? 'Actualizar' : 'Guardar' }}</button>
+      <a routerLink="/empleados">Cancelar</a>
+    </div>
+  </form>
+</section>

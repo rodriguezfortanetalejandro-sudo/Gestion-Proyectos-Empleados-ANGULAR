@@ -1,0 +1,37 @@
+<!-- src/app/components/consulta-empleados/consulta-empleados.html -->
+<section>
+  <h2>Empleados y proyectos (LEFT JOIN)</h2>
+
+  @if (errorMsg) {
+    <p role="alert">{{ errorMsg }}</p>
+  }
+
+  @if (filas.length > 0) {
+    <table>
+      <thead>
+        <tr>
+          <th>Empleado</th>
+          <th>Departamento</th>
+          <th>Proyecto</th>
+          <th>Estado proyecto</th>
+          <th>Rol</th>
+          <th>Horas asignadas</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of filas; track $index) {
+          <tr>
+            <td>{{ item.empleado_nombre_completo }}</td>
+            <td>{{ item.departamento }}</td>
+            <td>{{ item.proyecto_nombre ?? 'Sin proyecto asignado' }}</td>
+            <td>{{ item.proyecto_estado ?? '-' }}</td>
+            <td>{{ item.rol ?? '-' }}</td>
+            <td>{{ item.horas_asignadas ?? 0 }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  } @else {
+    <p>No hay empleados registrados.</p>
+  }
+</section>
